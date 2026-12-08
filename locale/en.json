@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Turn cost",
+    "description": "Shows the estimated cost of each finished turn in CNY, priced with the official DeepSeek peak/off-peak card."
+  }
+}

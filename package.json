@@ -1,0 +1,59 @@
+{
+  "name": "dsh-turn-cost-lite",
+  "version": "1.0.0",
+  "description": "A one-line cost chip at the end of each DSH turn: prices that turn's provider-reported token usage with the official DeepSeek CNY peak/off-peak card.",
+  "type": "module",
+  "license": "MIT",
+  "author": "summit-leen",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cost",
+    "usage",
+    "pricing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/summit-leen/dsh-turn-cost-lite.git"
+  },
+  "homepage": "https://github.com/summit-leen/dsh-turn-cost-lite",
+  "bugs": {
+    "url": "https://github.com/summit-leen/dsh-turn-cost-lite/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
